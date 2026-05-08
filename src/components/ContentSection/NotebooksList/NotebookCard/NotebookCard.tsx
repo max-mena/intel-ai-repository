@@ -10,11 +10,11 @@ import React, { CSSProperties, useRef, useState } from 'react';
 import { Button } from '@/components/shared/Button/Button';
 import { Tag } from '@/components/shared/Tag/Tag';
 import { Tooltip } from '@/components/shared/Tooltip/Tooltip';
+import { INDUSTRY_CATEGORY } from '@/shared/aidemos-tags';
 import { analytics } from '@/shared/analytics/analytics';
 import { copyToClipboard } from '@/shared/copy';
 import { isEmbedded } from '@/shared/iframe-detector';
 import { IAiDemoMetadata } from '@/shared/notebook-metadata';
-import { INDUSTRY_CATEGORY } from '@/shared/aidemos-tags';
 import { NotebookItem } from '@/shared/notebooks.service';
 import { getUrlParamsWithSearch } from '@/shared/selectorUrlPersist';
 
