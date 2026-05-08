@@ -87,37 +87,40 @@ const tagsValidator = (tags) => {
   return errors.length ? errors.join('\n') : null;
 };
 
+const validCategoriesArray = Object.values(INDUSTRY_CATEGORY);
+const validCategoriesSet = new Set(validCategoriesArray);
+
 /**
  * @param {IAiDemoMetadata['tags']['categories']} categories
  * @returns {ReturnType<ValidatorFn>}
  */
 const validateCategoriesTags = (categories) => {
-  const validTags = Object.values(INDUSTRY_CATEGORY);
-  const invalidTags = categories.filter((tag) => !validTags.includes(tag));
+  const invalidTags = categories.filter((tag) => !validCategoriesSet.has(tag));
   if (categories.length && !invalidTags.length) {
     return null;
   }
   return toErrorMessage({
     key: 'tags.categories',
-    type: `a subset of ${JSON.stringify(validTags)}`,
+    type: `a subset of ${JSON.stringify(validCategoriesArray)}`,
     value: invalidTags,
   });
 };
+
+const validTasksSet = new Set(TYPE_TASKS_VALUES);
 
 /**
  * @param {IAiDemoMetadata['tags']['tasks']} tasks
  * @returns {ReturnType<ValidatorFn>}
  */
 const validateTasksTags = (tasks) => {
-  const validTags = TYPE_TASKS_VALUES;
-  // @ts-ignore
-  const invalidTags = tasks.filter((tag) => !validTags.includes(tag));
+  // @ts-expect-error validTasksSet expects strings, tasks is typed generically
+  const invalidTags = tasks.filter((tag) => !validTasksSet.has(tag));
   if (tasks.length && !invalidTags.length) {
     return null;
   }
   return toErrorMessage({
     key: 'tags.tasks',
-    type: `a subset of ${JSON.stringify(validTags)}`,
+    type: `a subset of ${JSON.stringify(TYPE_TASKS_VALUES)}`,
     value: invalidTags,
   });
 };
