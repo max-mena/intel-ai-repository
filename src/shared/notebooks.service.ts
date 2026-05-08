@@ -62,16 +62,14 @@ class NotebooksService {
 
   async getOtherTags(): Promise<string[]> {
     const notebooks = Object.values(await this._getNotebooksMap());
-    return notebooks
-      .reduce((acc, { tags }) => {
-        for (const tag of tags.other) {
-          if (!acc.includes(tag)) {
-            acc.push(tag);
-          }
-        }
-        return acc;
-      }, [] as string[])
-      .sort((a, b) => a.toUpperCase().localeCompare(b.toUpperCase()));
+    const tagsSet = notebooks.reduce((acc, { tags }) => {
+      for (const tag of tags.other) {
+        acc.add(tag);
+      }
+      return acc;
+    }, new Set<string>());
+
+    return Array.from(tagsSet).sort((a, b) => a.toUpperCase().localeCompare(b.toUpperCase()));
   }
 
   get allNotebooksTags(): typeof this._allNotebooksTags {
