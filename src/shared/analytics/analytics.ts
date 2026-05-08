@@ -1,21 +1,17 @@
 import { isEmbedded } from '../iframe-detector';
 import { sendAnalyticsMessage } from '../iframe-message-emitter';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const once = function <T extends (...args: any[]) => any>(fn: T) {
-  let result: ReturnType<T>;
+const once = function <A extends unknown[], R>(fn: (...args: A) => R): (...args: A) => R {
+  let result: R;
   let invoked = false;
 
-  return function (...args: Parameters<T>): ReturnType<T> {
+  return function (...args: A): R {
     if (invoked) {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-return
       return result;
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    result = fn(args);
+    result = fn(...args);
     invoked = true;
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     return result;
   };
 };
