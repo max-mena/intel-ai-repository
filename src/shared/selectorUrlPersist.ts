@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
-import { isEmbedded } from './iframe-detector';
 import { INDUSTRY_CATEGORY, LIBRARIES_TECHNOLOGY_VALUES, TYPE_TASKS_VALUES } from './aidemos-tags';
+import { isEmbedded } from './iframe-detector';
 import { notebooksService } from './notebooks.service';
 import { defaultSelectedTags, INotebooksSelector } from './notebooks-context';
 
@@ -55,7 +55,6 @@ export function useSelectorUrlPersist(notebooksSelector: INotebooksSelector): vo
   // on each change set selector state according to url search params
   parent.onpopstate = () => {
     const state = getUrlState();
-    console.log(state);
 
     if (state) {
       notebooksSelector.setSearchValue(state.searchValue);
