@@ -48,10 +48,10 @@ class NotebooksService {
     limit,
   }: INotebooksFilters): Promise<[IAiDemoMetadata[], number, number]> {
     const notebooks = Object.values(await this._getNotebooksMap());
+    const flatSelectedTags = Object.values(tags).flat();
     const filteredNotebooks = notebooks
       .filter((notebook) => {
         const flatNotebookTags = Object.values(notebook.tags).flat();
-        const flatSelectedTags = Object.values(tags).flat();
 
         return flatSelectedTags.every((tag) => flatNotebookTags.includes(tag));
       })
